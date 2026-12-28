@@ -1,0 +1,11 @@
+# Opening the folder shows ATLAS; private files are never served.
+DirectoryIndex index.php
+Options -Indexes
+<FilesMatch "^\.|\.(md|sql|zip|bak|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+<IfModule mod_alias.c>
+    RedirectMatch 404 /(backups|build|\.git)(/|$)
+</IfModule>

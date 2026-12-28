@@ -1,0 +1,8 @@
+# secrets and private data: never commit
+.env
+.env.*
+.atlas-key
+backups/
+*.sql
+*.zip
+*.xlsx
